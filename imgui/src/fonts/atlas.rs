@@ -69,6 +69,15 @@ pub struct FontAtlas {
 unsafe impl RawCast<sys::ImFontAtlas> for FontAtlas {}
 
 impl FontAtlas {
+    /// Adds one font to the atlas and returns its ID.
+    ///
+    /// The first source creates the font. Each remaining source merges glyphs
+    /// into that font, for example to add icons to a text font. To select
+    /// fonts independently, call `add_font` separately for each font.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `font_sources` is empty.
     #[doc(alias = "AddFontDefault", alias = "AddFont")]
     pub fn add_font(&mut self, font_sources: &[FontSource<'_>]) -> FontId {
         let (head, tail) = font_sources.split_first().unwrap();
